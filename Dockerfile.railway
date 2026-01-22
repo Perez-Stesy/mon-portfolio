@@ -29,5 +29,5 @@ RUN python manage.py collectstatic --noinput || true
 # Expose port
 EXPOSE $PORT
 
-# Run with gunicorn
-CMD gunicorn backend.wsgi:application --bind 0.0.0.0:$PORT --workers 3
+# Run migrations and start gunicorn
+CMD python manage.py migrate && gunicorn backend.wsgi:application --bind 0.0.0.0:$PORT --workers 3
